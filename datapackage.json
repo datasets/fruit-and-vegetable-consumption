@@ -102,12 +102,12 @@
           {
             "name": "all_vegetables_kg",
             "type": "number",
-            "description": "Kilograms of vegetables available per person in the year, all kinds together. Potatoes, beans and other pulses are not included."
+            "description": "Kilograms of vegetables available per person in the year, all kinds together. Includes melons, green beans, green peas and sweetcorn. Potatoes and dry beans, peas and lentils are not included."
           },
           {
             "name": "all_fruit_kg",
             "type": "number",
-            "description": "Kilograms of fruit available per person in the year, all kinds together, including fruit made into juice but not wine. Blank where FAO gives no figure."
+            "description": "Kilograms of fruit available per person in the year, all kinds together, including fruit made into juice, but not wine or melons, which FAO counts as vegetables. Blank where FAO gives no figure."
           },
           {
             "name": "tomatoes_kg",
@@ -122,7 +122,7 @@
           {
             "name": "other_vegetables_kg",
             "type": "number",
-            "description": "Kilograms per person: all other vegetables. Blank where FAO gives no figure."
+            "description": "Kilograms per person: all other vegetables, including melons. Blank where FAO gives no figure."
           },
           {
             "name": "oranges_and_mandarins_kg",
@@ -177,7 +177,7 @@
           {
             "name": "other_fruit_kg",
             "type": "number",
-            "description": "Kilograms per person: all other fruit. Blank where FAO gives no figure."
+            "description": "Kilograms per person: all other fruit, not counting melons. Blank where FAO gives no figure."
           }
         ]
       }
