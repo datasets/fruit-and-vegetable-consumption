@@ -1,0 +1,410 @@
+{
+  "name": "fruit-and-vegetable-consumption",
+  "title": "Fruit and Vegetables per Person by Country",
+  "description": "China has about 400 kg of vegetables per person a year, more than three times as much as the United States and up from 45 kg in 1970. Fruit and vegetables available per person each year in about 180 countries and territories, 140 of them back to 1961.",
+  "keywords": [
+    "vegetable consumption by country",
+    "fruit consumption by country",
+    "fruit and vegetables per person",
+    "vegetable consumption per capita",
+    "China vegetable consumption",
+    "fruit consumption per capita",
+    "apples per person",
+    "tomatoes per person"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Food and Agriculture Organization of the United Nations, FAOSTAT Food Balances (2010-)",
+      "path": "https://www.fao.org/faostat/en/#data/FBS"
+    },
+    {
+      "title": "Food and Agriculture Organization of the United Nations, FAOSTAT Food Balances (-2013, old methodology and population)",
+      "path": "https://www.fao.org/faostat/en/#data/FBSH"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "fruit-and-vegetables-per-person": {
+          "key": [
+            "year",
+            "area",
+            "series"
+          ],
+          "dateField": "year",
+          "minRows": 13000
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "fruit-and-vegetables-per-person",
+      "path": "data/fruit-and-vegetables-per-person.csv",
+      "title": "Fruit and vegetables available per person each year, by country and kind",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "area",
+          "series"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Country, region or group of countries."
+          },
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "The UN's three-digit code for the country or region (M49), or FAO's code for its own groups."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "country, or group for regions, the world and other groups.",
+            "constraints": {
+              "enum": [
+                "country",
+                "group"
+              ]
+            }
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "FAO's current figures (2010 onwards) or its older ones (1961 to 2013). They use different methods, so compare years within one series.",
+            "constraints": {
+              "enum": [
+                "2010 onwards",
+                "1961 to 2013"
+              ]
+            }
+          },
+          {
+            "name": "all_vegetables_kg",
+            "type": "number",
+            "description": "Kilograms of vegetables available per person in the year, all kinds together. Potatoes, beans and other pulses are not included."
+          },
+          {
+            "name": "all_fruit_kg",
+            "type": "number",
+            "description": "Kilograms of fruit available per person in the year, all kinds together, including fruit made into juice but not wine. Blank where FAO gives no figure."
+          },
+          {
+            "name": "tomatoes_kg",
+            "type": "number",
+            "description": "Kilograms per person: tomatoes and things made from them. Blank where FAO gives no figure."
+          },
+          {
+            "name": "onions_kg",
+            "type": "number",
+            "description": "Kilograms per person: onions. Blank where FAO gives no figure."
+          },
+          {
+            "name": "other_vegetables_kg",
+            "type": "number",
+            "description": "Kilograms per person: all other vegetables. Blank where FAO gives no figure."
+          },
+          {
+            "name": "oranges_and_mandarins_kg",
+            "type": "number",
+            "description": "Kilograms per person: oranges and mandarins. Blank where FAO gives no figure."
+          },
+          {
+            "name": "lemons_and_limes_kg",
+            "type": "number",
+            "description": "Kilograms per person: lemons and limes. Blank where FAO gives no figure."
+          },
+          {
+            "name": "grapefruit_kg",
+            "type": "number",
+            "description": "Kilograms per person: grapefruit. Blank where FAO gives no figure."
+          },
+          {
+            "name": "other_citrus_kg",
+            "type": "number",
+            "description": "Kilograms per person: other citrus fruit. Blank where FAO gives no figure."
+          },
+          {
+            "name": "bananas_kg",
+            "type": "number",
+            "description": "Kilograms per person: bananas. Blank where FAO gives no figure."
+          },
+          {
+            "name": "plantains_kg",
+            "type": "number",
+            "description": "Kilograms per person: plantains. Blank where FAO gives no figure."
+          },
+          {
+            "name": "apples_kg",
+            "type": "number",
+            "description": "Kilograms per person: apples and things made from them. Blank where FAO gives no figure."
+          },
+          {
+            "name": "pineapples_kg",
+            "type": "number",
+            "description": "Kilograms per person: pineapples and things made from them. Blank where FAO gives no figure."
+          },
+          {
+            "name": "dates_kg",
+            "type": "number",
+            "description": "Kilograms per person: dates. Blank where FAO gives no figure."
+          },
+          {
+            "name": "grapes_kg",
+            "type": "number",
+            "description": "Kilograms per person: grapes, not counting wine. Blank where FAO gives no figure."
+          },
+          {
+            "name": "other_fruit_kg",
+            "type": "number",
+            "description": "Kilograms per person: all other fruit. Blank where FAO gives no figure."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "vegetables",
+      "title": "China has 398 kg of vegetables per person, against 119 kg in the United States",
+      "description": "Kilograms available per person each year. China had 45 kg in 1970. The small breaks at 2010 are where FAO changed its method.",
+      "resources": [
+        "fruit-and-vegetables-per-person"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "indexof(['China', 'World', 'United States', 'India'], datum.area) >= 0"
+          },
+          {
+            "filter": "(datum.series == '1961 to 2013' && datum.yr < 2010) || datum.series == '2010 onwards'"
+          },
+          {
+            "calculate": "toNumber(datum.all_vegetables_kg)",
+            "as": "kg"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1961,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "kg",
+            "type": "quantitative",
+            "axis": {
+              "title": "Kilograms per person a year",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                450
+              ]
+            }
+          },
+          "color": {
+            "field": "area",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "China",
+                "World",
+                "United States",
+                "India"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d",
+                "#b45309",
+                "#60a5fa"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "symbolType": "stroke",
+              "symbolStrokeWidth": 3
+            }
+          },
+          "detail": {
+            "field": "series"
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "area",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "kg",
+                  "title": "Kilograms per person",
+                  "format": ".0f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fruit",
+      "title": "China went from 4 kg of fruit per person in 1970 to 115 kg in 2024",
+      "description": "Kilograms of fruit available per person each year. In Japan it has fallen to 40 kg, from 63 kg at its peak in 1972.",
+      "resources": [
+        "fruit-and-vegetables-per-person"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "indexof(['China', 'World', 'Japan'], datum.area) >= 0"
+          },
+          {
+            "filter": "(datum.series == '1961 to 2013' && datum.yr < 2010) || datum.series == '2010 onwards'"
+          },
+          {
+            "calculate": "toNumber(datum.all_fruit_kg)",
+            "as": "kg"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1961,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "kg",
+            "type": "quantitative",
+            "axis": {
+              "title": "Kilograms per person a year",
+              "tickCount": 5
+            },
+            "scale": {
+              "domain": [
+                0,
+                125
+              ]
+            }
+          },
+          "color": {
+            "field": "area",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "China",
+                "World",
+                "Japan"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d",
+                "#b45309"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "symbolType": "stroke",
+              "symbolStrokeWidth": 3
+            }
+          },
+          "detail": {
+            "field": "series"
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "area",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "kg",
+                  "title": "Kilograms per person",
+                  "format": ".0f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
